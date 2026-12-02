@@ -49,6 +49,9 @@ public class SettingsActivity extends Activity {
     private SharedPreferences preferences;
     private ToggleRow weatherRow;
     private ToggleRow skyRow;
+    private ToggleRow clockRow;
+    private Row clockPositionRow;
+    private Row clockLayoutRow;
     private TextView weatherStatus;
     private TextView locationButton;
     private EditText placeField;
@@ -279,7 +282,23 @@ public class SettingsActivity extends Activity {
 
     private void buildRight(LinearLayout right) {
         right.addView(Ui.caps(this, R.string.section_display));
-        right.addView(toggle(Options.CLOCK, R.string.option_clock, null));
+        clockRow = toggle(Options.CLOCK, R.string.option_clock, on -> {
+            clockPositionRow.setRowEnabled(on);
+            clockLayoutRow.setRowEnabled(on);
+        });
+        right.addView(clockRow);
+        clockPositionRow = choice(R.string.clock_position, new int[]{Options.CLOCK_LEFT, Options.CLOCK_RIGHT},
+                () -> preferences.getInt(Options.CLOCK_POSITION, Options.CLOCK_LEFT),
+                position -> preferences.edit().putInt(Options.CLOCK_POSITION, position).apply(),
+                position -> getString(position == Options.CLOCK_RIGHT ? R.string.corner_right : R.string.corner_left));
+        clockPositionRow.setRowEnabled(preferences.getBoolean(Options.CLOCK, false));
+        right.addView(clockPositionRow);
+        clockLayoutRow = choice(R.string.clock_layout, new int[]{Options.CLOCK_INLINE, Options.CLOCK_STACKED},
+                () -> preferences.getInt(Options.CLOCK_LAYOUT, Options.CLOCK_INLINE),
+                layout -> preferences.edit().putInt(Options.CLOCK_LAYOUT, layout).apply(),
+                layout -> getString(layout == Options.CLOCK_STACKED ? R.string.layout_stacked : R.string.layout_inline));
+        clockLayoutRow.setRowEnabled(preferences.getBoolean(Options.CLOCK, false));
+        right.addView(clockLayoutRow);
         right.addView(toggle(Options.DATES, R.string.option_dates, null));
         right.addView(toggle(Options.PRINTS, R.string.option_prints, on -> skyRow.setRowEnabled(on)));
         skyRow = toggle(Options.SKY, R.string.option_sky, null);

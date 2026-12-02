@@ -88,8 +88,8 @@ is reached with the remote. In the app, the left column is the album and its act
 | Setting | What it does |
 |---|---|
 | Album link | **Enter from your phone** shows a QR code: scan it, paste the link on the page that opens on the phone, send it, and the TV saves it and syncs. Typing on the keyboard works too (its Enter saves and syncs). |
-| Time and date | A line along the bottom, moved a little every minute against burn-in. |
-| Photo dates | The month and year of the picture. |
+| Time and date | Choose the lower-left or lower-right corner and an **Inline** layout (time and date on one row; default) or **Stacked** layout (time with AM/PM, then the calendar date, then weather when enabled). Inline weather stays in the opposite corner; stacked content shares the selected corner. The line moves a little every minute against burn-in. |
+| Photo dates | The month and year of the picture; independent of the clock layout. |
 | Three prints, sky | The prints layout, and a sky behind it that follows the **real sun**: the dawn and sunset glows fall on the sunrise and sunset worked out for your place and the day (see below), and the night in between stays dark blue. |
 | Weather and sky place | The city you type (or, without one, the TV's last known location) is also where the sun is judged from. With neither, the sky guesses mid-latitudes on the TV's time-zone longitude. |
 | Weather | The temperature with a plain white line icon (sun, moon, cloud, rain, snow, storm; drawn in code, no colour), updated every 30 minutes. The place is the **city you type** (found with Open-Meteo's geocoding, no key), or, when none is set, the TV's own rough location (rounded to about 1 km; needs the location permission and the TV's location services). |
