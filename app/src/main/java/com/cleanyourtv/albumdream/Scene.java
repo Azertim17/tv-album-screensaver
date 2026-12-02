@@ -71,6 +71,19 @@ final class Scene {
         View clockGroup = overlay.findViewById(R.id.clockGroup);
         weather = overlay.findViewById(R.id.weather);
         TextView caption = overlay.findViewById(R.id.caption);
+        TextView date = overlay.findViewById(R.id.date);
+        boolean stacked = options.clock && options.clockLayout == Options.CLOCK_STACKED;
+        if (stacked) {
+            LinearLayout clock = (LinearLayout) clockGroup;
+            clock.setOrientation(LinearLayout.VERTICAL);
+            clock.setGravity(options.clockPosition == Options.CLOCK_RIGHT ? Gravity.RIGHT : Gravity.LEFT);
+            LinearLayout.LayoutParams dateParams = (LinearLayout.LayoutParams) date.getLayoutParams();
+            dateParams.setMargins(0, Math.round(4 * context.getResources().getDisplayMetrics().density), 0, 0);
+            date.setLayoutParams(dateParams);
+            ((ViewGroup) weather.getParent()).removeView(weather);
+            clock.addView(weather, new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        }
         View empty = overlay.findViewById(R.id.empty);
         File dir = context.getExternalFilesDir(null);
         ((TextView) overlay.findViewById(R.id.emptyPath)).setText(
@@ -80,16 +93,18 @@ final class Scene {
         clockGroup.setVisibility(clockVisibility);
         overlay.findViewById(R.id.time).setVisibility(clockVisibility);
         overlay.findViewById(R.id.ampm).setVisibility(clockVisibility);
-        overlay.findViewById(R.id.date).setVisibility(clockVisibility);
+        date.setVisibility(clockVisibility);
         weather.setVisibility(View.GONE);
         bottomLine.setVisibility(options.clock || options.weather ? View.VISIBLE : View.GONE);
         boolean clockRight = options.clock && options.clockPosition == Options.CLOCK_RIGHT;
         FrameLayout.LayoutParams clockParams = (FrameLayout.LayoutParams) clockGroup.getLayoutParams();
         clockParams.gravity = Gravity.BOTTOM | (clockRight ? Gravity.RIGHT : Gravity.LEFT);
         clockGroup.setLayoutParams(clockParams);
-        FrameLayout.LayoutParams weatherParams = (FrameLayout.LayoutParams) weather.getLayoutParams();
-        weatherParams.gravity = Gravity.BOTTOM | (clockRight ? Gravity.LEFT : Gravity.RIGHT);
-        weather.setLayoutParams(weatherParams);
+        if (weather.getParent() == bottomLine) {
+            FrameLayout.LayoutParams weatherParams = (FrameLayout.LayoutParams) weather.getLayoutParams();
+            weatherParams.gravity = Gravity.BOTTOM | (clockRight ? Gravity.LEFT : Gravity.RIGHT);
+            weather.setLayoutParams(weatherParams);
+        }
         // In full-screen mode the pictures cover everything: a dark fade keeps the bottom line readable.
         overlay.findViewById(R.id.bottomFade).setVisibility(
                 !options.prints && (options.clock || options.weather) ? View.VISIBLE : View.GONE);

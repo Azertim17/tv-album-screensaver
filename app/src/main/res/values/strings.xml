@@ -13,6 +13,9 @@
     <string name="album_bad_link">Not an Immich (…/share/KEY or …/s/SLUG) or Google Photos shared-album link.</string>
     <string name="option_clock">Show the time and date</string>
     <string name="clock_position">Time and date position</string>
+    <string name="clock_layout">Clock layout</string>
+    <string name="layout_inline">Inline</string>
+    <string name="layout_stacked">Stacked</string>
     <string name="corner_left">Lower left</string>
     <string name="corner_right">Lower right</string>
     <string name="option_dates">Show when a picture was taken (month and year)</string>

@@ -76,34 +76,42 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="bottom|start"
-            android:baselineAligned="true"
             android:orientation="horizontal">
 
-            <TextClock
-                android:id="@+id/time"
+            <LinearLayout
+                android:id="@+id/timeRow"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:format12Hour="h:mm"
-                android:format24Hour="HH:mm"
-                android:textColor="#F2FFFFFF"
-                android:textSize="56sp"
-                android:fontFamily="sans-serif-light"
-                android:includeFontPadding="false"
-                android:shadowColor="#99000000"
-                android:shadowRadius="6" />
+                android:baselineAligned="true"
+                android:orientation="horizontal">
 
-            <TextClock
-                android:id="@+id/ampm"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="6dp"
-                android:format12Hour="a"
-                android:format24Hour=""
-                android:textAllCaps="true"
-                android:textColor="#B3FFFFFF"
-                android:textSize="16sp"
-                android:shadowColor="#99000000"
-                android:shadowRadius="6" />
+                <TextClock
+                    android:id="@+id/time"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:format12Hour="h:mm"
+                    android:format24Hour="HH:mm"
+                    android:textColor="#F2FFFFFF"
+                    android:textSize="56sp"
+                    android:fontFamily="sans-serif-light"
+                    android:includeFontPadding="false"
+                    android:shadowColor="#99000000"
+                    android:shadowRadius="6" />
+
+                <TextClock
+                    android:id="@+id/ampm"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:format12Hour="a"
+                    android:format24Hour=""
+                    android:textAllCaps="true"
+                    android:textColor="#B3FFFFFF"
+                    android:textSize="16sp"
+                    android:shadowColor="#99000000"
+                    android:shadowRadius="6" />
+
+            </LinearLayout>
 
             <TextClock
                 android:id="@+id/date"

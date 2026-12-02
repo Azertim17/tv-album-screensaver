@@ -9,6 +9,9 @@ final class Options {
     static final String CLOCK_POSITION = "clock_position";
     static final int CLOCK_LEFT = 0;
     static final int CLOCK_RIGHT = 1;
+    static final String CLOCK_LAYOUT = "clock_layout";
+    static final int CLOCK_INLINE = 0;
+    static final int CLOCK_STACKED = 1;
     static final String DATES = "photo_dates";
     static final String SKY = "sky";
     static final String PRINTS = "prints";
@@ -20,6 +23,7 @@ final class Options {
 
     final boolean clock;
     final int clockPosition;
+    final int clockLayout;
     final boolean dates;
     final boolean sky;
     final boolean prints;
@@ -28,6 +32,7 @@ final class Options {
     private Options(SharedPreferences p) {
         clock = p.getBoolean(CLOCK, false);
         clockPosition = p.getInt(CLOCK_POSITION, CLOCK_LEFT);
+        clockLayout = p.getInt(CLOCK_LAYOUT, CLOCK_INLINE);
         dates = p.getBoolean(DATES, false);
         sky = p.getBoolean(SKY, false);
         prints = p.getBoolean(PRINTS, false);
