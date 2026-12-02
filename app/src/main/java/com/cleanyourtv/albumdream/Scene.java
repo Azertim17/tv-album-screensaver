@@ -85,10 +85,10 @@ final class Scene {
         bottomLine.setVisibility(options.clock || options.weather ? View.VISIBLE : View.GONE);
         boolean clockRight = options.clock && options.clockPosition == Options.CLOCK_RIGHT;
         FrameLayout.LayoutParams clockParams = (FrameLayout.LayoutParams) clockGroup.getLayoutParams();
-        clockParams.gravity = Gravity.BOTTOM | (clockRight ? Gravity.END : Gravity.START);
+        clockParams.gravity = Gravity.BOTTOM | (clockRight ? Gravity.RIGHT : Gravity.LEFT);
         clockGroup.setLayoutParams(clockParams);
         FrameLayout.LayoutParams weatherParams = (FrameLayout.LayoutParams) weather.getLayoutParams();
-        weatherParams.gravity = Gravity.BOTTOM | (clockRight ? Gravity.START : Gravity.END);
+        weatherParams.gravity = Gravity.BOTTOM | (clockRight ? Gravity.LEFT : Gravity.RIGHT);
         weather.setLayoutParams(weatherParams);
         // In full-screen mode the pictures cover everything: a dark fade keeps the bottom line readable.
         overlay.findViewById(R.id.bottomFade).setVisibility(
