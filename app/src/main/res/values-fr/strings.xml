@@ -12,6 +12,9 @@
     <string name="album_none">Aucun album synchronisé.</string>
     <string name="album_bad_link">Ce n\'est pas un lien Immich (…/share/CLÉ ou …/s/SLUG) ni un album partagé Google Photos.</string>
     <string name="option_clock">Afficher l\'heure et la date</string>
+    <string name="clock_position">Position de l\'heure et de la date</string>
+    <string name="corner_left">En bas à gauche</string>
+    <string name="corner_right">En bas à droite</string>
     <string name="option_dates">Afficher la date de prise de vue (mois et année)</string>
     <string name="option_prints">Trois tirages au lieu du plein écran</string>
     <string name="option_sky">Ciel qui suit l\'heure de la journée derrière les tirages</string>

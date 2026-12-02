@@ -5,6 +5,7 @@ import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.os.Handler;
 import android.os.Looper;
+import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -67,6 +68,7 @@ final class Scene {
         View overlay = LayoutInflater.from(context).inflate(R.layout.overlay, root, false);
         root.addView(overlay);
         bottomLine = overlay.findViewById(R.id.bottomLine);
+        View clockGroup = overlay.findViewById(R.id.clockGroup);
         weather = overlay.findViewById(R.id.weather);
         TextView caption = overlay.findViewById(R.id.caption);
         View empty = overlay.findViewById(R.id.empty);
@@ -75,11 +77,19 @@ final class Scene {
                 dir == null ? "" : new File(dir, Media.PICTURES).getPath());
 
         int clockVisibility = options.clock ? View.VISIBLE : View.GONE;
+        clockGroup.setVisibility(clockVisibility);
         overlay.findViewById(R.id.time).setVisibility(clockVisibility);
         overlay.findViewById(R.id.ampm).setVisibility(clockVisibility);
         overlay.findViewById(R.id.date).setVisibility(clockVisibility);
         weather.setVisibility(View.GONE);
         bottomLine.setVisibility(options.clock || options.weather ? View.VISIBLE : View.GONE);
+        boolean clockRight = options.clock && options.clockPosition == Options.CLOCK_RIGHT;
+        FrameLayout.LayoutParams clockParams = (FrameLayout.LayoutParams) clockGroup.getLayoutParams();
+        clockParams.gravity = Gravity.BOTTOM | (clockRight ? Gravity.END : Gravity.START);
+        clockGroup.setLayoutParams(clockParams);
+        FrameLayout.LayoutParams weatherParams = (FrameLayout.LayoutParams) weather.getLayoutParams();
+        weatherParams.gravity = Gravity.BOTTOM | (clockRight ? Gravity.START : Gravity.END);
+        weather.setLayoutParams(weatherParams);
         // In full-screen mode the pictures cover everything: a dark fade keeps the bottom line readable.
         overlay.findViewById(R.id.bottomFade).setVisibility(
                 !options.prints && (options.clock || options.weather) ? View.VISIBLE : View.GONE);

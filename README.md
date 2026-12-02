@@ -88,7 +88,7 @@ is reached with the remote. In the app, the left column is the album and its act
 | Setting | What it does |
 |---|---|
 | Album link | **Enter from your phone** shows a QR code: scan it, paste the link on the page that opens on the phone, send it, and the TV saves it and syncs. Typing on the keyboard works too (its Enter saves and syncs). |
-| Time and date | A line along the bottom, moved a little every minute against burn-in. |
+| Time and date | A line along the bottom; choose the lower-left or lower-right corner. When weather is on, it moves to the opposite corner so the two do not overlap. The line moves a little every minute against burn-in. |
 | Photo dates | The month and year of the picture. |
 | Three prints, sky | The prints layout, and a sky behind it that follows the **real sun**: the dawn and sunset glows fall on the sunrise and sunset worked out for your place and the day (see below), and the night in between stays dark blue. |
 | Weather and sky place | The city you type (or, without one, the TV's last known location) is also where the sun is judged from. With neither, the sky guesses mid-latitudes on the TV's time-zone longitude. |
